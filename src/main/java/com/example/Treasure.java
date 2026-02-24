@@ -8,6 +8,13 @@
 * Licenc: MIT
 */
 
+/*
+    -REFAKTORÁLÁS-
+    Dátum: 2026.02.24
+    Név: Lennert Ádám
+    Csoport: Szoft II/N
+*/
+
 package com.example;
 
 //Importáljuk a Scanner-t:
@@ -15,18 +22,26 @@ import java.util.Scanner;
 
 //Itt jön a bekérőosztály:
 public class Treasure {
-    /* A tényelges bekérés a kol megtódusban van */
-    public static void kol() {
+    /* A tényelges bekérés a makeFile megtódusban van */
+    public static void tryMakeFile() {
         //TODO: Meg kell oldani, ogy Windows terminalban (852) működjön
         /* A try() szerkezet, nem egyenlő a try-catch szerkezettel.
         A try() szerkezet a zárójelben megnyitott fájlt automatikusan
         lezárja, ha try(){} blokk végetér. */
-        try(Scanner g = new Scanner(System.in)) {
+        try(Scanner scanner = new Scanner(System.in)) {
             System.out.print("Műkincs: ");
-            String t = g.nextLine();
+            String nextLine = scanner.nextLine();
 
-            Tame.csa(t);
-            
+            Tame.getInput(nextLine);
         }
     }
+
+    public static void makeFile() {
+        try {
+            tryMakeFile();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    }
+
 }

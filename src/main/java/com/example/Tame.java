@@ -8,6 +8,13 @@
 * Licenc: MIT
 */
 
+/*
+    -REFAKTORÁLÁS-
+    Dátum: 2026.02.24
+    Név: Lennert Ádám
+    Csoport: Szoft II/N
+*/
+
 package com.example;
 
 import java.io.FileWriter;
@@ -19,24 +26,27 @@ import java.time.LocalDate;
 public class Tame {
     /* Ez egy fájlkezelő osztály. Úgy lett megírva, hogy
     elfogadja a paraméterként egy szöveg. Potosabban a
-    benne lévő csa metóuds fogadja a paramétert.
+    benne lévő getInput metóuds fogadja a paramétert.
     Jelenleg nincs ellenőrzés, hogy megfelel-e a szöveg.
     Talán nem is lesz, ez még a jövő titka. */
-    public static void csa(String d) {
+    public static void tryGetInput(String line) throws IOException {
         //Itt fogadjuk a paramétert a d változóban
+        FileWriter fileWriter = new FileWriter("adat.txt", Charset.forName("utf-8"), true);
+        //Kettőspontot írunk a szövegben szeparátornak
+        fileWriter.write(line + ":");
+        //Dátumot is kiírunk
+        LocalDate now = LocalDate.now();
+        fileWriter.write(now.toString() + "\n");
+        //Bezárjuk a fájlt. Ezt mindig kell.
+        fileWriter.close();
+    }
+    
+    public static void getInput(String line){
         try {
-            FileWriter fileWriter = new FileWriter("adat.txt", Charset.forName("utf-8"), true);
-            //Kettőspontot írunk a szövegben szeparátornak
-            fileWriter.write(d + ":");
-            //Dátumot is kiírunk
-            LocalDate now = LocalDate.now();
-            fileWriter.write(now.toString() + "\n");
-            //Bezárjuk a fájl. Ezt mindig kell.
-            fileWriter.close();
+            tryGetInput(line);
         } catch (IOException e) {  // catch ág kezdete
             //A catch ág hiba esetén
             System.err.println(e.getMessage());
         }//catch vége
-        
     }
 }

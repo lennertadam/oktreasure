@@ -8,6 +8,13 @@
 * Licenc: MIT
 */
 
+/*
+    -REFAKTORÁLÁS-
+    Dátum: 2026.02.24
+    Név: Lennert Ádám
+    Csoport: Szoft II/N
+*/
+
 //Alapértelmezett csomag, a com.example
 package com.example;
 
@@ -20,7 +27,7 @@ public class Main {
     public static void main(String[] args) {
         /* Írjuk a képernyőre az alkalmazás címét */
         System.out.println("Műkincs tároló");
-        //Statikus kol() függvény hívása
-        Treasure.kol();
+        //Statikus makeFile() függvény hívása
+        Treasure.makeFile();
     } //main() vége
 }
